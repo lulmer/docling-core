@@ -2274,15 +2274,12 @@ class TableItem(FloatingItem):
 
             res = ""
             if len(table) > 1 and len(table[0]) > 0:
-                try:
-                    res = tabulate(table[1:], headers=table[0], tablefmt="github")
-                except ValueError:
-                    res = tabulate(
-                        table[1:],
-                        headers=table[0],
-                        tablefmt="github",
-                        disable_numparse=True,
-                    )
+                res = tabulate(
+                    table[1:],
+                    headers=table[0],
+                    tablefmt="github",
+                    disable_numparse=True,
+                )
 
         return res
 

@@ -181,6 +181,17 @@ class MarkdownParams(CommonParams):
             )
         ),
     ] = False
+    disable_numparse: Annotated[
+        bool,
+        Field(
+            description=(
+                "Whether to disable automatic numeric parsing in table cells. "
+                "When True (default), cell text is preserved exactly as-is, preventing "
+                "silent rounding of numeric values by the tabulate library. "
+                "When False, tabulate may reformat numeric strings for column alignment."
+            )
+        ),
+    ] = True
 
 
 class MarkdownTextSerializer(BaseModel, BaseTextSerializer):
@@ -550,7 +561,12 @@ class MarkdownTableSerializer(BaseTableSerializer):
                 rows.append(rendered_row)
             if len(rows) > 0:
                 try:
-                    table_text = tabulate(rows[1:], headers=rows[0], tablefmt="github")
+                    table_text = tabulate(
+                        rows[1:],
+                        headers=rows[0],
+                        tablefmt="github",
+                        disable_numparse=params.disable_numparse
+                        )
                 except ValueError:
                     table_text = tabulate(
                         rows[1:],

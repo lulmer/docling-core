@@ -509,15 +509,12 @@ class ExportedCCSDocument(
                             table.append(tmp)
 
                     if len(table) > 1 and len(table[0]) > 0:
-                        try:
-                            md_table = tabulate(table[1:], headers=table[0], tablefmt="github")
-                        except ValueError:
-                            md_table = tabulate(
-                                table[1:],
-                                headers=table[0],
-                                tablefmt="github",
-                                disable_numparse=True,
-                            )
+                        md_table = tabulate(
+                            table[1:],
+                            headers=table[0],
+                            tablefmt="github",
+                            disable_numparse=True,
+                        )
 
                     markdown_text = ""
                     if item.text:
